@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Service overview · Operations</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to dashboard</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Operations</div>
+        <span id="freshness" class="freshness" hidden></span>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <div class="heading">
+        <div>
+          <p id="period" class="period">Service usage</p>
+          <h1>Service overview</h1>
+        </div>
+        <div id="filters" class="filters" hidden>
+          <div class="filter">
+            <label for="service">Service</label>
+            <select id="service" aria-controls="overview trend service-table"><option value="">All services</option></select>
+          </div>
+          <fieldset class="filter">
+            <legend>Time window</legend>
+            <div id="windows" class="segments">
+              <button type="button" data-days="7" aria-pressed="false">7 days</button>
+              <button type="button" data-days="14" aria-pressed="false">14 days</button>
+              <button type="button" data-days="30" aria-pressed="true">30 days</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Loading service usage…</p>
+      <div id="failure" class="message" hidden>
+        <p id="failure-text" role="alert"></p><button id="retry" type="button" class="primary">Retry</button>
+      </div>
+
+      <div id="dashboard" hidden>
+        <section id="overview" class="metrics" aria-label="Metrics for the selected window">
+          <article class="metric">
+            <div class="metric-head"><h2>Requests</h2><span class="metric-symbol traffic" aria-hidden="true">↗</span></div>
+            <p id="requests" class="metric-value">—</p>
+            <p id="requests-note" class="metric-detail"></p>
+          </article>
+          <article class="metric">
+            <div class="metric-head"><h2>Error rate</h2><span class="metric-symbol reliability" aria-hidden="true">%</span></div>
+            <p id="error-rate" class="metric-value">—</p>
+            <p id="errors-note" class="metric-detail"></p>
+          </article>
+          <article class="metric">
+            <div class="metric-head"><h2>Recorded spend</h2><span class="metric-symbol billing" aria-hidden="true">$</span></div>
+            <p id="spend" class="metric-value">—</p>
+            <p id="spend-note" class="metric-detail"></p>
+          </article>
+        </section>
+
+        <section id="alert" class="alert" aria-labelledby="alert-title" hidden>
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <div class="alert-copy">
+            <h2 id="alert-title"></h2>
+            <p id="alert-description"></p>
+          </div>
+          <button id="alert-action" class="primary" type="button"></button>
+        </section>
+
+        <div class="analysis-grid">
+          <section id="trend" class="card chart-card" aria-labelledby="trend-title">
+            <div class="card-head">
+              <div><h2 id="trend-title">Daily error rate</h2><p>Failed requests as a share of traffic</p></div>
+              <div id="legend" class="legend" aria-hidden="true"></div>
+            </div>
+            <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Daily error rate across the selected window"></canvas></div>
+            <details class="daily-detail">
+              <summary>Daily data</summary>
+              <div class="daily-table-wrap"><table class="daily-table"><thead id="daily-head"></thead><tbody id="daily-body"></tbody></table></div>
+            </details>
+          </section>
+
+          <section class="card breakdown-card" aria-labelledby="breakdown-title">
+            <div class="card-head"><div><h2 id="breakdown-title">Latest failures</h2><p id="breakdown-date"></p></div></div>
+            <ol id="breakdown" class="breakdown"></ol>
+          </section>
+        </div>
+
+        <section class="card services-card" aria-labelledby="services-title">
+          <div class="card-head">
+            <div><h2 id="services-title">Service comparison</h2><p id="service-caption">Sorted by error rate for the selected window</p></div>
+            <button id="clear-service" type="button" class="secondary" hidden>Show all services</button>
+          </div>
+          <table id="service-table" class="service-table" aria-describedby="service-caption">
+            <thead><tr>
+              <th scope="col">Service</th><th scope="col">Requests</th><th scope="col" aria-sort="descending">Error rate</th>
+              <th scope="col">Latest p95</th><th scope="col">Recorded spend</th>
+            </tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </section>
+
+        <details class="card data-notes" id="data-notes">
+          <summary><span>Data quality</span><span id="quality-summary" class="quality-summary"></span></summary>
+          <ul id="quality-notes"></ul>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
